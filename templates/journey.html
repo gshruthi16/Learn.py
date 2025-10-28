@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Python Journey 🎓</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/spooky.js"></script>
+</head>
+<body class="journey-bg">
+  <header>
+    <h1>🧙 Choose Your Chapter</h1>
+  </header>
+
+  <section class="chapter-list">
+    {% for chapter in chapters %}
+      <div class="chapter-card fade-up">
+        <h2>{{ chapter.title }}</h2>
+        <p>{{ chapter.theme }}</p>
+        <span class="concepts">Concepts: {{ ', '.join(chapter.concepts) }}</span>
+        <div style="margin-top:12px;">
+          <button class="spooky-btn" onclick="window.location.href='/lesson/{{ chapter.id }}'">📖 Lesson</button>
+          <button class="spooky-btn" onclick="window.location.href='/game/{{ chapter.id }}'">🎮 Play Game</button>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+</body>
+</html>
+<script src="/static/animations.js"></script>

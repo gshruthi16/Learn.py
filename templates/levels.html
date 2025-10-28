@@ -1,0 +1,106 @@
+<!-- filepath: /Users/shruthig/Desktop/spooky_py/templates/levels.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SpookyPy Levels & Chapters 🐍</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/animations.js"></script>
+  <style>
+    .level-map {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px 0;
+    }
+    .level-node {
+      background: #1a1a1a;
+      border: 3px solid #ffaa00;
+      border-radius: 50%;
+      width: 90px;
+      height: 90px;
+      margin: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #ff7518;
+      box-shadow: 0 0 25px #ffaa00;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+    .level-node.completed {
+      background: #00ff66;
+      color: #222;
+      border-color: #00ff66;
+      box-shadow: 0 0 30px #00ff66;
+    }
+    .level-node:hover {
+      transform: scale(1.1) rotate(-3deg);
+      box-shadow: 0 0 40px #ffaa00, 0 0 10px #fff inset;
+    }
+    .level-label {
+      font-size: 1rem;
+      color: #fff;
+      margin-top: 6px;
+      text-shadow: 0 0 8px #000;
+    }
+    .snake-path {
+      width: 100vw;
+      height: 120px;
+      position: absolute;
+      top: 180px;
+      left: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="journey-bg">
+  <header>
+    <h1>🐍 SpookyPy Adventure Map</h1>
+    <p>Click a level to jump into its lesson or game!</p>
+  </header>
+  <div class="level-map">
+    {% for chapter in chapters %}
+      <div class="level-node {% if chapter.id <= completed %}completed{% endif %}" onclick="window.location.href='/lesson/{{ chapter.id }}'">
+        <span>{{ chapter.id }}</span>
+        <div class="level-label">{{ chapter.title.split(':')[0] }}</div>
+      </div>
+    {% endfor %}
+  </div>
+  <canvas class="snake-path" id="snakePath"></canvas>
+  <footer>
+    <button onclick="window.location.href='/'" class="spooky-btn">⬅ Home</button>
+  </footer>
+  <script>
+    // Animate a snake path connecting the levels
+    document.addEventListener('DOMContentLoaded', function() {
+      const nodes = document.querySelectorAll('.level-node');
+      const canvas = document.getElementById('snakePath');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = 120;
+      ctx.strokeStyle = '#00ff66';
+      ctx.lineWidth = 8;
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = '#00ff66';
+      ctx.beginPath();
+      let prev = null;
+      nodes.forEach((node, i) => {
+        const rect = node.getBoundingClientRect();
+        const x = rect.left + rect.width/2;
+        const y = rect.top + rect.height/2 - window.scrollY - 100;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        prev = {x, y};
+      });
+      ctx.stroke();
+    });
+  </script>
+</body>
+</html>

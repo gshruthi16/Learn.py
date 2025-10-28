@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ chapter.title }} Game 🎮</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    .game-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+    }
+    .game-container {
+      background: #181818;
+      border: 2px solid #ffaa00;
+      border-radius: 18px;
+      box-shadow: 0 0 32px #ffaa0044;
+      padding: 32px 24px;
+      margin: 24px 0;
+      width: 420px;
+      max-width: 95vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #gameCanvas {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) {
+      .game-container { width: 98vw; padding: 10px; }
+    }
+  </style>
+  <script defer src="/static/games/script.js"></script>
+</head>
+<body class="game-bg">
+  <header>
+    <h1>🎮 {{ chapter.title }} Game</h1>
+  </header>
+  <section class="game-section">
+    <div class="game-container">
+      <div id="gameCanvas"></div>
+    </div>
+  </section>
+  <footer>
+    <button onclick="window.location.href='/lesson/{{ chapter.id }}'" class="spooky-btn">⬅ Back to Lesson</button>
+  </footer>
+  <script src="/static/games/chapter{{ chapter.id }}_game.js"></script>
+  <script>
+    window.expectedGameOutput = {{ expected_output|tojson }};
+  </script>
+  <style>
+    .animated-fade-in { animation: fadeIn 1.5s; }
+    .glow-text { color: #ffaa00; text-shadow: 0 0 12px #ffaa00, 0 0 24px #ff6600; }
+    .pulse { animation: pulseGlow 1.2s infinite alternate; }
+    @keyframes pulseGlow { from { box-shadow: 0 0 8px #ffaa00; } to { box-shadow: 0 0 24px #ffaa00, 0 0 8px #fff inset; } }
+    .animated-border { box-shadow: 0 0 12px #00ff66, 0 0 24px #ffaa00 inset; transition: box-shadow 0.3s; }
+    .animated-border:focus { box-shadow: 0 0 24px #ffaa00, 0 0 16px #00ff66 inset; }
+    #game-feedback span { font-size: 1.2em; display: inline-block; margin-top: 10px; }
+  </style>
+</body>
+</html>
